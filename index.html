@@ -42,6 +42,30 @@
         a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
         a:hover { color: var(--accent-dark); }
 
+        /* ===== NEWS ===== */
+        #news { padding-bottom: 2rem; }
+        .news-list { list-style: none; border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); box-shadow: var(--shadow-sm); padding: 0.35rem 1.2rem; }
+        .news-item { display: grid; grid-template-columns: 5.6rem 1.6rem 1fr; align-items: baseline; gap: 0.35rem; padding: 0.6rem 0; border-top: 1px dashed var(--border); font-size: 0.93rem; line-height: 1.5; }
+        .news-item:first-child { border-top: 0; }
+        .news-date { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 500; color: var(--accent); white-space: nowrap; }
+        .news-emo { font-size: 1rem; text-align: center; }
+        .news-item .nv { font-weight: 600; color: var(--ink); background: #e6eeff; padding: 0.05em 0.3em; border-radius: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+        .news-item .nv a { color: inherit; }
+        .news-item .nv a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+        .news-item .np { font-weight: 600; color: var(--accent-dark); }
+        .news-item .np a { color: inherit; }
+        .news-item .np a:hover { text-decoration: underline; text-underline-offset: 2px; }
+        .news-links a { display: inline-block; margin-left: 0.35rem; padding: 0 0.45rem; border: 1px solid var(--border); border-radius: 100px; font-size: 0.72rem; font-weight: 600; line-height: 1.5; vertical-align: 1px; }
+        .news-links a:hover { border-color: var(--accent-soft); background: var(--accent-bg); }
+        .news-more { margin-top: 0.15rem; }
+        .news-more > summary { list-style: none; cursor: pointer; display: inline-block; margin: 0.6rem 0 0 0.1rem; font-size: 0.84rem; font-weight: 600; color: var(--accent); }
+        .news-more > summary::-webkit-details-marker { display: none; }
+        .news-more > summary::after { content: " ↓"; }
+        .news-more[open] > summary::after { content: " ↑"; }
+        .news-more[open] > summary .closed, .news-more:not([open]) > summary .opened { display: none; }
+        .news-more .news-list { margin-top: 0.6rem; }
+        @media (max-width: 600px) { .news-list { padding: 0.3rem 0.9rem; } .news-item { grid-template-columns: 1.5rem 1fr; } .news-date { grid-column: 1 / -1; } }
+
         /* ===== NAV ===== */
         nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(248,249,252,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); transition: box-shadow 0.4s cubic-bezier(0.4,0,0.2,1), background 0.4s; }
         section[id] { scroll-margin-top: 70px; }
@@ -334,6 +358,7 @@
     <div class="nav-inner">
         <a href="index.html" class="nav-logo">Parisa<span>.</span></a>
         <ul class="nav-links">
+            <li><a href="#news">News</a></li>
             <li><a href="#garden_section">Garden</a></li>
             <li><a href="#publications" class="active">Publications</a></li>
             <li><a href="#projects">Projects</a></li>
@@ -349,6 +374,7 @@
     </div>
 </nav>
 <div class="mobile-menu" id="mm">
+    <a href="#news" onclick="this.parentElement.classList.remove('open')">News</a>
     <a href="#garden_section" onclick="this.parentElement.classList.remove('open')">Garden</a>
     <a href="#publications" onclick="this.parentElement.classList.remove('open')">Publications</a>
     <a href="#projects" onclick="this.parentElement.classList.remove('open')">Projects</a>
@@ -411,6 +437,39 @@
             </div>
             <div class="decor-1"></div>
             <div class="decor-2"></div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+    <div class="section-inner">
+        <h2 class="section-title fade-in">News</h2>
+        <div class="fade-in">
+        <ul class="news-list">
+            <li class="news-item"><span class="news-date">Dec 2026</span><span class="news-emo" aria-hidden="true">📌</span><span>Presented the poster <span class="np"><a href="https://ladypary.github.io/DialDefer/" target="_blank">Dialogic Deference: LLMs Can’t Judge Who’s Right in a Conversation</a></span> at <span class="nv"><a href="https://neurips.cc/virtual/2026/loc/atlanta/157978" target="_blank">WiML @ NeurIPS 2026</a></span>.</span></li>
+            <li class="news-item"><span class="news-date">Oct 2026</span><span class="news-emo" aria-hidden="true">✨</span><span>Our co-authored paper <span class="np"><a href="https://agentabstain.github.io/" target="_blank">AgentAbstain</a></span> got a <strong>spotlight talk</strong> (~3%) at the <span class="nv">COLM 2026</span> Agent Behavior workshop and a poster at the Lifelong Agents workshop.</span></li>
+            <li class="news-item"><span class="news-date">Sep 2026</span><span class="news-emo" aria-hidden="true">🏆</span><span><span class="np"><a href="https://agentabstain.github.io/" target="_blank">AgentAbstain</a></span> was accepted as an <strong>Oral</strong> at the <span class="nv">NeurIPS 2026</span> Evaluations &amp; Datasets Track (top 0.4%)!</span></li>
+            <li class="news-item"><span class="news-date">Jul 2026</span><span class="news-emo" aria-hidden="true">🎤</span><span>Gave an invited talk, <span class="np">Agentic Evaluation Should Consider the “Imperfect” Scenarios</span>, at the <span class="nv"><a href="https://2026.aclweb.org/" target="_blank">ACL 2026</a></span> Birds-of-a-Feather: What Makes an Enterprise Agent Benchmark Useful? <span class="news-links"><a href="https://docs.google.com/presentation/d/1GwHVehtFbS0ed_OXJv9dWAQzqzz4u6rmn3jQoroJhiU/edit?usp=sharing" target="_blank">Slides</a><a href="https://underline.io/events/524/sessions?eventSessionId=23124&amp;searchGroup=lecture" target="_blank">Video</a></span></span></li>
+            <li class="news-item"><span class="news-date">Jul 2026</span><span class="news-emo" aria-hidden="true">🎉</span><span>Presented the <span class="np"><a href="https://ladypary.github.io/DialDefer/" target="_blank">DialDefer</a></span> poster at <span class="nv"><a href="https://2026.aclweb.org/" target="_blank">ACL 2026</a></span> in San Diego. <span class="news-links"><a href="https://underline.io/events/524/posters/22818/poster/150870-dialdefer-a-framework-for-detecting-and-mitigating-llm-dialogic-deference" target="_blank">Presentation</a></span></span></li>
+            <li class="news-item"><span class="news-date">Jun 2026</span><span class="news-emo" aria-hidden="true">☀️</span><span>Attended the <a href="https://cfe.columbia.edu/content/mlss2" target="_blank">Machine Learning Summer School 2026</a> at Columbia University &amp; Bloomberg.</span></li>
+        </ul>
+        <details class="news-more">
+            <summary><span class="closed">Older news</span><span class="opened">Show less</span></summary>
+            <ul class="news-list">
+                <li class="news-item"><span class="news-date">May 2026</span><span class="news-emo" aria-hidden="true">🎓</span><span>Received my Master of Computer Science from UIUC (en route to the PhD).</span></li>
+                <li class="news-item"><span class="news-date">Apr 2026</span><span class="news-emo" aria-hidden="true">🗣️</span><span>Co-organized <a href="https://nlp.cs.illinois.edu/msld.html" target="_blank">Midwest Speech and Language Days 2026</a> and presented the poster <span class="np">Improving Hallucination Detection in Dialog via Social Framing Analysis</span>. <span class="news-links"><a href="https://drive.google.com/file/d/1ZyEHenOhs7x658l-T7MJTPlMg06R5P_j/view" target="_blank">Poster</a></span></span></li>
+                <li class="news-item"><span class="news-date">Apr 2026</span><span class="news-emo" aria-hidden="true">📝</span><span><span class="np"><a href="https://ladypary.github.io/DialDefer/" target="_blank">DialDefer</a></span> was accepted to the <span class="nv"><a href="https://2026.aclweb.org/" target="_blank">ACL 2026 Main Conference</a></span> (19% acceptance rate)!</span></li>
+                <li class="news-item"><span class="news-date">Feb 2026</span><span class="news-emo" aria-hidden="true">🎙️</span><span>Gave an <strong>oral</strong> presentation of <span class="np"><a href="https://aclanthology.org/2026.iwsds-1.21/" target="_blank">From Fact to Judgment</a></span> at <span class="nv">IWSDS 2026</span> (remotely).</span></li>
+                <li class="news-item"><span class="news-date">Jan 2026</span><span class="news-emo" aria-hidden="true">📌</span><span>Presented <span class="np"><a href="https://ladypary.github.io/DialDefer/" target="_blank">DialDefer</a></span> as an invited poster at the <a href="https://www.amazon.science/conferences-and-events/trusted-ai-symposium-2026" target="_blank">Amazon Trusted AI Symposium 2026</a> in New York. <span class="news-links"><a href="https://drive.google.com/file/d/1zhQK53sJH3165vNWGT1fNtuyrnmG01ry/view" target="_blank">Poster</a></span></span></li>
+                <li class="news-item"><span class="news-date">Oct 2025</span><span class="news-emo" aria-hidden="true">📌</span><span>Presented the poster <span class="np">Conversational Judgment Sycophancy</span> at the <a href="https://aice.illinois.edu/" target="_blank">Amazon-UIUC AICE Fall Symposium 2025</a>. <span class="news-links"><a href="https://drive.google.com/file/d/1h5KbbWm23AaZCAP_m26k66P6vYKDw7Qk/view" target="_blank">Poster</a></span></span></li>
+                <li class="news-item"><span class="news-date">Aug 2025</span><span class="news-emo" aria-hidden="true">🤝</span><span>Started as a Graduate Research Assistant in the <a href="https://uiuc-conversational-ai-lab.github.io/" target="_blank">Conversational AI Lab</a> with Prof. Dilek Hakkani-Tür.</span></li>
+                <li class="news-item"><span class="news-date">Apr 2025</span><span class="news-emo" aria-hidden="true">📝</span><span>Our co-authored paper <span class="np"><a href="https://doi.org/10.1007/978-3-031-98465-5_17" target="_blank">AI-Enhanced Speech-Language Intervention Documentation</a></span> was accepted to <span class="nv">AIED 2025</span> as a short paper (&lt;16% acceptance rate)!</span></li>
+                <li class="news-item"><span class="news-date">Jul 2024</span><span class="news-emo" aria-hidden="true">📝</span><span>Our co-authored paper <span class="np"><a href="https://doi.org/10.1145/3678884.3681819" target="_blank">SOAP.AI</a></span> was accepted as a demo at <span class="nv">CSCW 2024</span>!</span></li>
+                <li class="news-item"><span class="news-date">2024</span><span class="news-emo" aria-hidden="true">🎙️</span><span>Gave an <strong>oral</strong> presentation, <span class="np">Designing for Human Behavior Analysis using Multi-Modal AI</span>, at the <a href="https://www.buffalo.edu/ai4exceptionaled.html" target="_blank">AI Institute for Exceptional Education Workshop 2024</a>.</span></li>
+                <li class="news-item"><span class="news-date">Aug 2023</span><span class="news-emo" aria-hidden="true">🎒</span><span>Started my PhD in Computer Science at UIUC!</span></li>
+            </ul>
+        </details>
         </div>
     </div>
 </section>
